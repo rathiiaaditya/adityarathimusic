@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Details — Aditya Rathi Music & Live Events</title>
+  <meta name="description" content="Complete event schedule, venue details, highlights, and booking info for live music shows in Jaipur.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Aditya Rathi Music Home">
+        <span>Aditya</span><span class="accent">Rathi</span><span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="artists.html" class="nav-link">Artists</a></li>
+          <li><a href="events.html" class="nav-link active">Events</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
+        <a href="contact.html" class="btn btn-primary btn-sm shimmer">Book Now</a>
+        <button class="hamburger" aria-label="Toggle mobile menu" type="button">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="artists.html">Artists</a>
+    <a href="events.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-accent">Book an Artist</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <a href="events.html" class="card-link" style="margin-bottom:16px;">&larr; Back to All Events</a>
+        <span class="eyebrow" id="ev-tag">Event</span>
+        <h1 id="ev-title">Loading Event...</h1>
+        <p id="ev-summary"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container event-detail-grid">
+        <div>
+          <div class="photo-frame reveal" style="aspect-ratio:16/10;margin-bottom:28px;">
+            <img id="ev-image" src="" alt="">
+          </div>
+          <h2 style="font-size:1.6rem;margin-bottom:14px;">Event Highlights</h2>
+          <ul class="detail-list" id="ev-highlights"></ul>
+        </div>
+
+        <aside class="card reveal d1" style="padding:28px;">
+          <h3 style="margin-bottom:16px;">Show Information</h3>
+          <ul class="detail-list" style="margin-top:0;margin-bottom:24px;">
+            <li><strong>Date:</strong> <span id="ev-date">—</span></li>
+            <li><strong>Time:</strong> <span id="ev-time">—</span></li>
+            <li><strong>Venue:</strong> <span id="ev-venue">—</span></li>
+            <li><strong>Passes:</strong> <span id="ev-price">—</span></li>
+            <li><strong>Hosted By:</strong> <span id="ev-organizer">—</span></li>
+          </ul>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="contact.html" class="btn btn-accent shimmer">Book Similar Event</a>
+            <a href="https://wa.me/919724603180" target="_blank" rel="noopener" class="btn btn-whatsapp shimmer">Ask on WhatsApp</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; <span id="current-year">2026</span> Aditya Rathi Music &amp; Live Events.</span>
+        <span>"Making Every Moment Sound Extraordinary."</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top" type="button">&uarr;</button>
+  <script src="js/main.js"></script>
+  <script src="js/event-details.js"></script>
+</body>
+</html>

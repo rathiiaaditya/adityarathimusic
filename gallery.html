@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery & Videos — Aditya Rathi Music & Live Events</title>
+  <meta name="description" content="Browse live concert photography, acoustic sessions, and behind-the-scenes videos.">
+  <meta property="og:title" content="Gallery & Videos — Aditya Rathi Music & Live Events">
+  <meta property="og:description" content="Browse live concert photography, acoustic sessions, and behind-the-scenes videos.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Aditya Rathi Music Home">
+        <span>Aditya</span><span class="accent">Rathi</span><span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="artists.html" class="nav-link">Artists</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
+        <a href="contact.html" class="btn btn-primary btn-sm shimmer">Book Now</a>
+        <button class="hamburger" aria-label="Toggle mobile menu" type="button">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="artists.html">Artists</a>
+    <a href="events.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-accent">Book an Artist</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow reveal">Media Gallery</span>
+        <h1 class="reveal d1">Photos &amp; Live Performance Videos</h1>
+        <p class="reveal d2">Explore moments from the stage, audience energy, and acoustic highlights.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar reveal">
+          <button class="filter-btn active" data-gallery-filter="all" type="button">All</button>
+          <button class="filter-btn" data-gallery-filter="concert" type="button">Concerts</button>
+          <button class="filter-btn" data-gallery-filter="singer" type="button">Singer</button>
+          <button class="filter-btn" data-gallery-filter="stage" type="button">Stage</button>
+          <button class="filter-btn" data-gallery-filter="audience" type="button">Audience</button>
+        </div>
+
+        <div class="gallery-grid">
+          
+          <div class="gallery-item reveal" data-category="concert" data-title="Main Stage Energy">
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=900&q=80" alt="Main Stage Energy" loading="lazy">
+            <div class="gallery-overlay">
+              <span>concert</span>
+              <h4>Main Stage Energy</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal" data-category="singer" data-title="Acoustic Vocals">
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80" alt="Acoustic Vocals" loading="lazy">
+            <div class="gallery-overlay">
+              <span>singer</span>
+              <h4>Acoustic Vocals</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal" data-category="audience" data-title="Crowd Moments">
+            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80" alt="Crowd Moments" loading="lazy">
+            <div class="gallery-overlay">
+              <span>audience</span>
+              <h4>Crowd Moments</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal" data-category="stage" data-title="Live Band Rehearsal">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80" alt="Live Band Rehearsal" loading="lazy">
+            <div class="gallery-overlay">
+              <span>stage</span>
+              <h4>Live Band Rehearsal</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal" data-category="singer" data-title="Guitar Close-Up">
+            <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=900&q=80" alt="Guitar Close-Up" loading="lazy">
+            <div class="gallery-overlay">
+              <span>singer</span>
+              <h4>Guitar Close-Up</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item reveal" data-category="concert" data-title="Festival Lights">
+            <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=80" alt="Festival Lights" loading="lazy">
+            <div class="gallery-overlay">
+              <span>concert</span>
+              <h4>Festival Lights</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Videos &amp; Music</span>
+          <h2 class="section-title">Watch &amp; Listen</h2>
+          <p class="section-subtitle">Replace the embed URLs below with your own YouTube live performance links.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="video-wrap reveal d1">
+            <iframe src="https://www.youtube.com/embed/jfKfPfyJRdk" title="Live Acoustic Session Placeholder" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-wrap reveal d2">
+            <iframe src="https://www.youtube.com/embed/5qap5aO4i9A" title="Event Highlight Placeholder" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox" type="button">&times;</button>
+      <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous image" type="button">&lsaquo;</button>
+      <img id="lightbox-img" src="" alt="">
+      <button class="lightbox-next" id="lightbox-next" aria-label="Next image" type="button">&rsaquo;</button>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand-logo" style="margin-bottom:14px;display:inline-flex;">
+            <span>Aditya</span><span class="accent">Rathi</span><span class="brand-dot"></span>
+          </a>
+          <p style="font-size:0.93rem;max-width:300px;margin-bottom:14px;">
+            Live music performances, acoustic sessions, and professionally curated events across Rajasthan and India.
+          </p>
+          <p style="font-size:0.86rem;font-style:italic;color:var(--gold);">"Making Every Moment Sound Extraordinary."</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="artists.html">Artist Profile</a></li>
+            <li><a href="events.html">Events &amp; Shows</a></li>
+            <li><a href="gallery.html">Gallery &amp; Videos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Live Singer Performances</a></li>
+            <li><a href="services.html">Live Band Shows</a></li>
+            <li><a href="services.html">Wedding Musical Nights</a></li>
+            <li><a href="services.html">College &amp; Corporate Events</a></li>
+            <li><a href="services.html">Acoustic &amp; Open Mic Nights</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:midzensolution@gmail.com">midzensolution@gmail.com</a></li>
+            <li><a href="tel:+919724603180">+91 97246 03180</a></li>
+            <li><span>Jaipur, Rajasthan, India</span></li>
+            <li><a href="https://instagram.com/_vibehousee" target="_blank" rel="noopener">Instagram: @_vibehousee</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Aditya Rathi Music &amp; Live Events. All rights reserved.</span>
+        <span>Built with pure HTML5, CSS3 &amp; Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top" type="button">&uarr;</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events & Shows — Aditya Rathi Music & Live Events</title>
+  <meta name="description" content="Browse upcoming shows, coffee raves, college festivals, and past live music events in Jaipur.">
+  <meta property="og:title" content="Events & Shows — Aditya Rathi Music & Live Events">
+  <meta property="og:description" content="Browse upcoming shows, coffee raves, college festivals, and past live music events in Jaipur.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Aditya Rathi Music Home">
+        <span>Aditya</span><span class="accent">Rathi</span><span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="artists.html" class="nav-link">Artists</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
+        <a href="contact.html" class="btn btn-primary btn-sm shimmer">Book Now</a>
+        <button class="hamburger" aria-label="Toggle mobile menu" type="button">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="artists.html">Artists</a>
+    <a href="events.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-accent">Book an Artist</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow reveal">Events &amp; Shows</span>
+        <h1 class="reveal d1">Live Shows &amp; Curated Gatherings</h1>
+        <p class="reveal d2">Filter through our upcoming concerts, intimate coffee raves, and past festival appearances.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar reveal">
+          <button class="filter-btn active" data-event-filter="all" type="button">All Events</button>
+          <button class="filter-btn" data-event-filter="upcoming" type="button">Upcoming</button>
+          <button class="filter-btn" data-event-filter="past" type="button">Previous Events</button>
+          <button class="filter-btn" data-event-filter="college" type="button">College Fests</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal" data-event-category="past">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80" alt="Girls Only Coffee Rave Party at Club Old Barrel" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Previous Event</span>
+              <div class="event-meta"><span>Dec 20, 2026</span> &middot; <span>Club Old Barrel, Jaipur</span></div>
+              <h3 class="card-title">Girls Only Coffee Rave Party</h3>
+              <p class="card-text">Co-hosted with VibeHouse featuring live singing, dance, rapid-fire podcast, games, and complimentary coffee.</p>
+              <a href="event-details.html?id=coffee-rave" class="card-link">View Details &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card reveal" data-event-category="college">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=900&q=80" alt="Abhyudaya 2026 Echoes of Medina" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-tag">College Event</span>
+              <div class="event-meta"><span>Dec 4–5, 2026</span> &middot; <span>Jaipuria Institute, Jaipur</span></div>
+              <h3 class="card-title">Abhyudaya — Echoes of Medina</h3>
+              <p class="card-text">Solo vocal showcase amidst Jaipur's vibrant inter-college cultural festival circuit.</p>
+              <a href="event-details.html?id=abhyudaya" class="card-link">View Details &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card reveal" data-event-category="upcoming">
+            <div class="card-img">
+              <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=80" alt="Acoustic Evening Jaipur" loading="lazy">
+            </div>
+            <div class="card-body">
+              <span class="card-tag">Upcoming</span>
+              <div class="event-meta"><span>January 2027</span> &middot; <span>Jaipur, Rajasthan</span></div>
+              <h3 class="card-title">Unplugged Rooftop Acoustic Night</h3>
+              <p class="card-text">An intimate candlelit evening of Hindi romantic classics, original poetry, and live guitar sets.</p>
+              <a href="event-details.html?id=rooftop-acoustic" class="card-link">View Details &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand-logo" style="margin-bottom:14px;display:inline-flex;">
+            <span>Aditya</span><span class="accent">Rathi</span><span class="brand-dot"></span>
+          </a>
+          <p style="font-size:0.93rem;max-width:300px;margin-bottom:14px;">
+            Live music performances, acoustic sessions, and professionally curated events across Rajasthan and India.
+          </p>
+          <p style="font-size:0.86rem;font-style:italic;color:var(--gold);">"Making Every Moment Sound Extraordinary."</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="artists.html">Artist Profile</a></li>
+            <li><a href="events.html">Events &amp; Shows</a></li>
+            <li><a href="gallery.html">Gallery &amp; Videos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Live Singer Performances</a></li>
+            <li><a href="services.html">Live Band Shows</a></li>
+            <li><a href="services.html">Wedding Musical Nights</a></li>
+            <li><a href="services.html">College &amp; Corporate Events</a></li>
+            <li><a href="services.html">Acoustic &amp; Open Mic Nights</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:midzensolution@gmail.com">midzensolution@gmail.com</a></li>
+            <li><a href="tel:+919724603180">+91 97246 03180</a></li>
+            <li><span>Jaipur, Rajasthan, India</span></li>
+            <li><a href="https://instagram.com/_vibehousee" target="_blank" rel="noopener">Instagram: @_vibehousee</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Aditya Rathi Music &amp; Live Events. All rights reserved.</span>
+        <span>Built with pure HTML5, CSS3 &amp; Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top" type="button">&uarr;</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

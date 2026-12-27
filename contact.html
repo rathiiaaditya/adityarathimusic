@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an Artist & Contact — Aditya Rathi Music & Live Events</title>
+  <meta name="description" content="Send a live music booking inquiry or connect via WhatsApp, phone, or email in Jaipur, Rajasthan.">
+  <meta property="og:title" content="Book an Artist & Contact — Aditya Rathi Music & Live Events">
+  <meta property="og:description" content="Send a live music booking inquiry or connect via WhatsApp, phone, or email in Jaipur, Rajasthan.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="Aditya Rathi Music Home">
+        <span>Aditya</span><span class="accent">Rathi</span><span class="brand-dot" aria-hidden="true"></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="artists.html" class="nav-link">Artists</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
+        <a href="contact.html" class="btn btn-primary btn-sm shimmer">Book Now</a>
+        <button class="hamburger" aria-label="Toggle mobile menu" type="button">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="artists.html">Artists</a>
+    <a href="events.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-accent">Book an Artist</a>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow reveal">Contact &amp; Booking</span>
+        <h1 class="reveal d1">Let's Plan Your Next Musical Moment</h1>
+        <p class="reveal d2">Fill out the inquiry form below or reach out directly on WhatsApp for fast availability checks.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" style="align-items:start;gap:48px;">
+        <div class="form-card reveal">
+          <h2 style="font-size:1.6rem;margin-bottom:20px;">Artist Booking / Event Inquiry</h2>
+          <form id="booking-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="full-name">Full Name *</label>
+                <input class="form-control" type="text" id="full-name" placeholder="Your full name" required>
+                <span class="form-error" id="err-full-name"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input class="form-control" type="email" id="email" placeholder="you@example.com" required>
+                <span class="form-error" id="err-email"></span>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input class="form-control" type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required>
+                <span class="form-error" id="err-phone"></span>
+              </div>
+              <div class="form-group">
+                <label for="event-type">Event Type *</label>
+                <select class="form-control" id="event-type" required>
+                  <option value="">Select event type</option>
+                  <option>Wedding / Sangeet</option>
+                  <option>College Festival</option>
+                  <option>Corporate Event</option>
+                  <option>Private Party</option>
+                  <option>Cafe / Acoustic Session</option>
+                  <option>Open Mic / Curated Show</option>
+                </select>
+                <span class="form-error" id="err-event-type"></span>
+              </div>
+              <div class="form-group">
+                <label for="event-date">Event Date *</label>
+                <input class="form-control" type="date" id="event-date" required>
+                <span class="form-error" id="err-event-date"></span>
+              </div>
+              <div class="form-group">
+                <label for="event-location">Event Location *</label>
+                <input class="form-control" type="text" id="event-location" placeholder="City / Venue" required>
+                <span class="form-error" id="err-event-location"></span>
+              </div>
+              <div class="form-group">
+                <label for="audience">Expected Audience</label>
+                <input class="form-control" type="text" id="audience" placeholder="e.g. 150–300 guests">
+              </div>
+              <div class="form-group">
+                <label for="service">Required Service</label>
+                <select class="form-control" id="service">
+                  <option value="Live Singer Performance">Live Singer Performance</option>
+                  <option value="Live Band Show">Live Band Show</option>
+                  <option value="Acoustic Session">Acoustic Session</option>
+                  <option value="Full Event Production">Full Event Production</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="message">Additional Message</label>
+                <textarea class="form-control" id="message" rows="4" placeholder="Share vibe, preferred songs, timing, or sound setup details..."></textarea>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
+              <button type="submit" class="btn btn-primary shimmer">Validate &amp; Submit</button>
+              <button type="button" id="whatsapp-inquiry-btn" class="btn btn-whatsapp shimmer">Send via WhatsApp</button>
+            </div>
+            <div id="form-status" class="form-status" role="status"></div>
+          </form>
+        </div>
+
+        <div class="reveal d2" style="display:flex;flex-direction:column;gap:20px;">
+          <div class="card" style="padding:28px;">
+            <h3 style="margin-bottom:14px;">Direct Contact</h3>
+            <p style="margin-bottom:10px;"><strong>Email:</strong> <a href="mailto:midzensolution@gmail.com" style="color:var(--accent);">midzensolution@gmail.com</a></p>
+            <p style="margin-bottom:10px;"><strong>Phone:</strong> <a href="tel:+919724603180">+91 97246 03180</a></p>
+            <p style="margin-bottom:10px;"><strong>Location:</strong> Jaipur, Rajasthan, India</p>
+            <p><strong>Instagram:</strong> <a href="https://instagram.com/_vibehousee" target="_blank" rel="noopener" style="color:var(--accent);">@_vibehousee</a></p>
+          </div>
+
+          <div class="card" style="padding:28px;background:var(--bg-soft);">
+            <h3 style="margin-bottom:10px;">Note on Form Integration</h3>
+            <p style="font-size:0.92rem;">
+              This site is built as pure frontend HTML/CSS/JS with no database attached. Use the <strong>Send via WhatsApp</strong> button for instant messaging, or point the form action to Formspree / Google Sheets Apps Script later.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand-logo" style="margin-bottom:14px;display:inline-flex;">
+            <span>Aditya</span><span class="accent">Rathi</span><span class="brand-dot"></span>
+          </a>
+          <p style="font-size:0.93rem;max-width:300px;margin-bottom:14px;">
+            Live music performances, acoustic sessions, and professionally curated events across Rajasthan and India.
+          </p>
+          <p style="font-size:0.86rem;font-style:italic;color:var(--gold);">"Making Every Moment Sound Extraordinary."</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="artists.html">Artist Profile</a></li>
+            <li><a href="events.html">Events &amp; Shows</a></li>
+            <li><a href="gallery.html">Gallery &amp; Videos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Live Singer Performances</a></li>
+            <li><a href="services.html">Live Band Shows</a></li>
+            <li><a href="services.html">Wedding Musical Nights</a></li>
+            <li><a href="services.html">College &amp; Corporate Events</a></li>
+            <li><a href="services.html">Acoustic &amp; Open Mic Nights</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:midzensolution@gmail.com">midzensolution@gmail.com</a></li>
+            <li><a href="tel:+919724603180">+91 97246 03180</a></li>
+            <li><span>Jaipur, Rajasthan, India</span></li>
+            <li><a href="https://instagram.com/_vibehousee" target="_blank" rel="noopener">Instagram: @_vibehousee</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="current-year">2026</span> Aditya Rathi Music &amp; Live Events. All rights reserved.</span>
+        <span>Built with pure HTML5, CSS3 &amp; Vanilla JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top" type="button">&uarr;</button>
+
+  <script src="js/main.js"></script>
+  <script type="module" src="js/contact.js"></script>
+</body>
+</html>
