@@ -1,16 +1,14 @@
+
 /* =========================================================
-   FIREBASE-CONFIG.JS — Firebase v10.14.1 / Firestore Enterprise
-   Place this file at: js/firebase-config.js
-
-   Your Firestore Database ID (from the Firebase Console) is:
-   default
-
-   IMPORTANT: For this Enterprise database, use "default" (without
-   parentheses). "(default)" is a different database ID.
+   FIREBASE-CONFIG.JS
+   Firebase v10.14.1 / Firestore
    ========================================================= */
 
-import { initializeApp, getApps, getApp } from
-  "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  initializeApp,
+  getApps,
+  getApp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
   initializeFirestore,
@@ -18,6 +16,10 @@ import {
   addDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* =========================================================
+   FIREBASE CONFIGURATION
+   ========================================================= */
 
 const firebaseConfig = {
   apiKey: "AIzaSyC2-r0t0R_LfJSS57VoZHCgvVCLavUWGd4",
@@ -29,13 +31,16 @@ const firebaseConfig = {
   measurementId: "G-210ETJYBWK"
 };
 
-// Exact Database ID shown in your Firestore Console.
+/* =========================================================
+   FIRESTORE DATABASE
+   ========================================================= */
+
 const FIRESTORE_DATABASE_ID = "default";
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const app = getApps().length
+  ? getApp()
+  : initializeApp(firebaseConfig);
 
-// Connect specifically to the Enterprise database named "default".
-// Do not change this to "(default)".
 const db = initializeFirestore(
   app,
   {
@@ -44,36 +49,91 @@ const db = initializeFirestore(
   FIRESTORE_DATABASE_ID
 );
 
+/* =========================================================
+   SAVE BOOKING TO FIREBASE
+   ========================================================= */
+
 export async function saveBookingToFirebase(data) {
+
   try {
+
     const booking = {
+
+      /* CUSTOMER INFORMATION */
+
       fullName: String(data.fullName || "").trim(),
+
       email: String(data.email || "").trim(),
+
       phone: String(data.phone || "").trim(),
+
+      /* EVENT INFORMATION */
+
       eventType: String(data.eventType || "").trim(),
+
       eventDate: String(data.eventDate || "").trim(),
+
       eventLocation: String(data.eventLocation || "").trim(),
+
+      /* COLLEGE INFORMATION */
+
+      collegeName: String(data.collegeName || "").trim(),
+
+      collegeAddress: String(data.collegeAddress || "").trim(),
+
+      /* ADDITIONAL INFORMATION */
+
       audience: String(data.audience || "").trim(),
+
       service: String(data.service || "").trim(),
+
       message: String(data.message || "").trim(),
+
+      /* FIREBASE TIMESTAMP */
+
       createdAt: serverTimestamp()
+
     };
 
-    const docRef = await addDoc(collection(db, "bookings"), booking);
+    /* SAVE DOCUMENT */
 
-    console.info("[Firebase] Booking saved:", docRef.id);
+    const docRef = await addDoc(
+      collection(db, "bookings"),
+      booking
+    );
+
+    console.info(
+      "[Firebase] Booking saved successfully:",
+      docRef.id
+    );
 
     return {
+
       ok: true,
+
       id: docRef.id
+
     };
+
   } catch (error) {
-    console.error("[Firebase] Booking save failed:", error);
+
+    console.error(
+      "[Firebase] Booking save failed:",
+      error
+    );
 
     return {
+
       ok: false,
+
       reason: error.code || "firebase-write-failed",
-      message: error.message || "Firestore could not save this booking."
+
+      message:
+        error.message ||
+        "Firestore could not save this booking."
+
     };
+
   }
+
 }

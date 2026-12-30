@@ -1,11 +1,13 @@
 
 /* =========================================================
    CONTACT.JS
-   Firebase Firestore + EmailJS + WhatsApp
+   Booking Form + Firebase + EmailJS + WhatsApp
    ========================================================= */
 
 import { saveBookingToFirebase } from "./firebase-config.js";
-import emailjs from "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm";
+
+import emailjs from
+  "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm";
 
 /* =========================================================
    EMAILJS CONFIGURATION
@@ -14,7 +16,7 @@ import emailjs from "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm";
 const EMAILJS_PUBLIC_KEY = "MtvAZ4jX3ZPfiagwI";
 const EMAILJS_SERVICE_ID = "service_4i7nepr";
 
-// IMPORTANT: Add your actual EmailJS Template ID here.
+// Replace with your actual EmailJS Template ID.
 const EMAILJS_TEMPLATE_ID = "template_b04nhoc";
 
 emailjs.init({
@@ -22,7 +24,7 @@ emailjs.init({
 });
 
 /* =========================================================
-   CONTACT FORM INITIALIZATION
+   INITIALIZATION
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -31,57 +33,199 @@ document.addEventListener("DOMContentLoaded", () => {
   const statusEl = document.getElementById("form-status");
   const waBtn = document.getElementById("whatsapp-inquiry-btn");
 
+  const eventTypeField = document.getElementById("event-type");
+
+  const collegeGroup = document.getElementById(
+    "college-details-group"
+  );
+
+  const collegeNameField = document.getElementById(
+    "college-name"
+  );
+
+  const collegeAddressField = document.getElementById(
+    "college-address"
+  );
+
   const WHATSAPP_NUMBER = "919724603180";
 
   if (!form) {
-    console.error('[Contact] Form "#booking-form" was not found.');
+    console.error("[Contact] Booking form not found.");
     return;
   }
 
   /* =======================================================
-     GET FIELD VALUE
+     FIELD HELPERS
      ======================================================= */
 
   const getFieldValue = (id) => {
+
     const field = document.getElementById(id);
 
     return field
       ? String(field.value || "").trim()
       : "";
+
   };
 
-  /* =======================================================
-     VALIDATION ERROR
-     ======================================================= */
-
   const setError = (id, message) => {
+
     const errorEl = document.getElementById(`err-${id}`);
 
     if (errorEl) {
       errorEl.textContent = message;
     }
+
   };
 
   /* =======================================================
-     FORM STATUS
+     STATUS MESSAGE
      ======================================================= */
 
-  const showStatus = (message, type = "info") => {
+  const showStatus = (message, type = "info", details = {}) => {
 
     if (!statusEl) return;
 
-    statusEl.style.display = "block";
+    const statusConfig = {
+      success: {
+        title: "BOOKING SUBMITTED SUCCESSFULLY",
+        icon: "✓",
+        className: "status-success"
+      },
+      warning: {
+        title: "BOOKING SAVED — EMAIL NOT SENT",
+        icon: "!",
+        className: "status-warning"
+      },
+      error: {
+        title: "BOOKING COULD NOT BE CONFIRMED",
+        icon: "×",
+        className: "status-error"
+      },
+      info: {
+        title: "BOOKING UPDATE",
+        icon: "i",
+        className: "status-info"
+      }
+    };
 
-    statusEl.className =
-      type === "success"
-        ? "form-status success"
-        : "form-status";
+    const config = statusConfig[type] || statusConfig.info;
 
-    statusEl.setAttribute("role", "status");
+    statusEl.className = `form-status is-visible ${config.className}`;
+    statusEl.setAttribute("role", type === "error" ? "alert" : "status");
     statusEl.setAttribute("aria-live", "polite");
+    statusEl.replaceChildren();
 
-    statusEl.textContent = message;
+    const top = document.createElement("div");
+    top.className = "booking-status-top";
+
+    const icon = document.createElement("span");
+    icon.className = "booking-status-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = config.icon;
+
+    const content = document.createElement("div");
+
+    const title = document.createElement("strong");
+    title.className = "booking-status-title";
+    title.textContent = config.title;
+
+    const messageEl = document.createElement("p");
+    messageEl.className = "booking-status-message";
+    messageEl.textContent = message;
+
+    content.append(title, messageEl);
+    top.append(icon, content);
+    statusEl.append(top);
+
+    if (details.firebaseSaved || details.emailSent === false) {
+      const tags = document.createElement("div");
+      tags.className = "booking-status-details";
+
+      if (details.firebaseSaved) {
+        const firebaseTag = document.createElement("span");
+        firebaseTag.className = "booking-status-tag";
+        firebaseTag.textContent = "✓ Firebase: Saved";
+        tags.append(firebaseTag);
+      }
+
+      if (details.emailSent === false) {
+        const emailTag = document.createElement("span");
+        emailTag.className = "booking-status-tag";
+        emailTag.textContent = "! Email: Not sent";
+        tags.append(emailTag);
+      } else if (details.emailSent === true) {
+        const emailTag = document.createElement("span");
+        emailTag.className = "booking-status-tag";
+        emailTag.textContent = "✓ Email: Sent";
+        tags.append(emailTag);
+      }
+
+      statusEl.append(tags);
+    }
+
+    if (details.bookingId) {
+      const bookingIdEl = document.createElement("div");
+      bookingIdEl.className = "booking-status-id";
+
+      const bookingIdLabel = document.createElement("strong");
+      bookingIdLabel.textContent = "Your Booking ID";
+
+      const bookingIdValue = document.createElement("span");
+      bookingIdValue.textContent = details.bookingId;
+
+      bookingIdEl.append(bookingIdLabel, bookingIdValue);
+      statusEl.append(bookingIdEl);
+    }
+
+    statusEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
   };
+
+  /* =======================================================
+     COLLEGE CONDITIONAL FIELDS
+     ======================================================= */
+
+  const updateCollegeFields = () => {
+
+    const isCollegeEvent =
+      eventTypeField?.value === "College Festival";
+
+    if (collegeGroup) {
+      collegeGroup.hidden = !isCollegeEvent;
+    }
+
+    if (collegeNameField) {
+      collegeNameField.required = isCollegeEvent;
+    }
+
+    if (collegeAddressField) {
+      collegeAddressField.required = isCollegeEvent;
+    }
+
+    if (!isCollegeEvent) {
+
+      if (collegeNameField) {
+        collegeNameField.value = "";
+      }
+
+      if (collegeAddressField) {
+        collegeAddressField.value = "";
+      }
+
+      setError("college-name", "");
+      setError("college-address", "");
+
+    }
+
+  };
+
+  eventTypeField?.addEventListener(
+    "change",
+    updateCollegeFields
+  );
+
+  updateCollegeFields();
 
   /* =======================================================
      FORM VALIDATION
@@ -92,17 +236,27 @@ document.addEventListener("DOMContentLoaded", () => {
     let valid = true;
 
     const requiredFields = [
+
       ["full-name", "Please enter your full name."],
+
       ["email", "Please enter a valid email address."],
+
       ["phone", "Please enter your phone number."],
+
       ["event-type", "Please select an event type."],
+
       ["event-date", "Please choose your event date."],
-      ["event-location", "Please enter the event city or venue."]
+
+      ["event-location", "Please enter the event location."]
+
     ];
 
     requiredFields.forEach(([id]) => {
       setError(id, "");
     });
+
+    setError("college-name", "");
+    setError("college-address", "");
 
     for (const [id, message] of requiredFields) {
 
@@ -111,8 +265,10 @@ document.addEventListener("DOMContentLoaded", () => {
       let fieldValid = Boolean(value);
 
       if (id === "email") {
+
         fieldValid =
           /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
       }
 
       if (id === "phone") {
@@ -122,6 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
         fieldValid =
           digits.length >= 7 &&
           digits.length <= 15;
+
       }
 
       if (!fieldValid) {
@@ -129,13 +286,43 @@ document.addEventListener("DOMContentLoaded", () => {
         setError(id, message);
 
         valid = false;
+
       }
+
+    }
+
+    /* College-specific validation */
+
+    if (eventTypeField?.value === "College Festival") {
+
+      if (!getFieldValue("college-name")) {
+
+        setError(
+          "college-name",
+          "Please enter the complete college name."
+        );
+
+        valid = false;
+
+      }
+
+      if (!getFieldValue("college-address")) {
+
+        setError(
+          "college-address",
+          "Please enter the complete college address."
+        );
+
+        valid = false;
+
+      }
+
     }
 
     if (!valid) {
 
       showStatus(
-        "Please correct the highlighted fields and try again."
+        "Please complete all required fields correctly."
       );
 
       const firstError = form.querySelector(
@@ -144,44 +331,60 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (firstError) {
 
-        const group = firstError.closest(".form-group");
+        const field = firstError
+          .closest(".form-group")
+          ?.querySelector("input, select, textarea");
 
-        const input = group?.querySelector(
-          "input, select, textarea"
-        );
+        field?.focus();
 
-        input?.focus();
       }
+
     }
 
     return valid;
+
   };
 
   /* =======================================================
      COLLECT FORM DATA
      ======================================================= */
 
-  const getPayload = () => ({
+  const getPayload = () => {
 
-    fullName: getFieldValue("full-name"),
+    const isCollegeEvent =
+      getFieldValue("event-type") === "College Festival";
 
-    email: getFieldValue("email"),
+    return {
 
-    phone: getFieldValue("phone"),
+      fullName: getFieldValue("full-name"),
 
-    eventType: getFieldValue("event-type"),
+      email: getFieldValue("email"),
 
-    eventDate: getFieldValue("event-date"),
+      phone: getFieldValue("phone"),
 
-    eventLocation: getFieldValue("event-location"),
+      eventType: getFieldValue("event-type"),
 
-    audience: getFieldValue("audience"),
+      eventDate: getFieldValue("event-date"),
 
-    service: getFieldValue("service"),
+      eventLocation: getFieldValue("event-location"),
 
-    message: getFieldValue("message")
+      collegeName: isCollegeEvent
+        ? getFieldValue("college-name")
+        : "",
 
-  });
+      collegeAddress: isCollegeEvent
+        ? getFieldValue("college-address")
+        : "",
+
+      audience: getFieldValue("audience"),
+
+      service: getFieldValue("service"),
+
+      message: getFieldValue("message")
+
+    };
+
+  };
 
   /* =======================================================
      EMAILJS INTEGRATION
@@ -195,16 +398,19 @@ document.addEventListener("DOMContentLoaded", () => {
     ) {
 
       throw new Error(
-        "EmailJS Template ID is missing. Please configure it in contact.js."
+        "EmailJS Template ID is not configured."
       );
+
     }
 
     const templateParams = {
 
-      // Booking Information
+      /* Booking Information */
+
       booking_id: bookingId || "Not generated",
 
-      // Customer Information
+      /* Customer Information */
+
       full_name: payload.fullName,
 
       email: payload.email,
@@ -219,12 +425,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
       phone: payload.phone,
 
-      // Event Information
+      /* Event Information */
+
       event_type: payload.eventType,
 
       event_date: payload.eventDate,
 
       event_location: payload.eventLocation,
+
+      /* College Information */
+
+      college_event: payload.eventType === "College Festival",
+      
+      college_name: payload.collegeName || "Not applicable",
+
+      college_address:
+        payload.collegeAddress || "Not applicable",
+
+      /* Additional Information */
 
       audience: payload.audience || "Not specified",
 
@@ -232,24 +450,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
       message: payload.message || "No additional message",
 
-      // Receiver
+      /* Receiver */
+
       to_email: "adityarathi259@gmail.com"
 
     };
 
     console.info(
-      "[EmailJS] Sending booking notification...",
+      "[EmailJS] Sending booking notification.",
       {
         bookingId,
         customerEmail: payload.email
       }
     );
 
-    return await emailjs.send(
+    return emailjs.send(
       EMAILJS_SERVICE_ID,
       EMAILJS_TEMPLATE_ID,
       templateParams
     );
+
   };
 
   /* =======================================================
@@ -266,41 +486,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
       "I would like to inquire about a live music booking:",
 
-      `Name: ${p.fullName || "—"}`,
+      "",
 
-      `Email: ${p.email || "—"}`,
+      `Name: ${p.fullName}`,
 
-      `Phone: ${p.phone || "—"}`,
+      `Email: ${p.email}`,
 
-      `Event Type: ${p.eventType || "—"}`,
+      `Phone: ${p.phone}`,
 
-      `Service: ${p.service || "—"}`,
+      `Event Type: ${p.eventType}`,
 
-      `Date: ${p.eventDate || "—"}`,
+      `Event Date: ${p.eventDate}`,
 
-      `Location: ${p.eventLocation || "—"}`,
+      `Event Location: ${p.eventLocation}`,
 
-      `Expected Audience: ${p.audience || "—"}`,
+      `College Name: ${p.collegeName || "Not applicable"}`,
 
-      `Message: ${p.message || "—"}`
+      `College Address: ${p.collegeAddress || "Not applicable"}`,
+
+      `Expected Audience: ${p.audience || "Not specified"}`,
+
+      `Required Service: ${p.service || "Not specified"}`,
+
+      `Additional Message: ${p.message || "No additional message"}`
 
     ].join("\n"));
+
   };
 
   /* =======================================================
-     FORM SUBMISSION
-     FIREBASE + EMAILJS
+     SUBMISSION CONTROL
      ======================================================= */
 
   let isSubmitting = false;
+
+  /* =======================================================
+     FORM SUBMISSION
+     ======================================================= */
 
   form.addEventListener("submit", async (event) => {
 
     event.preventDefault();
 
-    if (isSubmitting || !validateForm()) {
-      return;
-    }
+    if (isSubmitting) return;
+
+    if (!validateForm()) return;
 
     isSubmitting = true;
 
@@ -313,7 +543,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const payload = getPayload();
 
-    // Booking ID must remain accessible to EmailJS.
     let bookingId = "";
 
     let firebaseSaved = false;
@@ -337,7 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
 
       /* ===============================================
-         STEP 1: SAVE BOOKING TO FIREBASE
+         STEP 1: FIREBASE FIRESTORE
          =============================================== */
 
       try {
@@ -350,18 +579,19 @@ document.addEventListener("DOMContentLoaded", () => {
             result.message || "Firebase save failed."
           );
 
-          error.code = result.reason || "firebase-error";
+          error.code =
+            result.reason || "firebase-error";
 
           throw error;
+
         }
 
         firebaseSaved = true;
 
-        // Capture actual Firestore document ID.
         bookingId = String(result.id || "");
 
         console.info(
-          "[Contact] Booking saved successfully.",
+          "[Contact] Firebase booking saved.",
           bookingId
         );
 
@@ -370,26 +600,29 @@ document.addEventListener("DOMContentLoaded", () => {
         firebaseError = error;
 
         console.error(
-          "[Contact] Firebase save failed:",
+          "[Contact] Firebase error:",
           error
         );
 
       }
 
       /* ===============================================
-         STEP 2: SEND EMAIL USING EMAILJS
+         STEP 2: EMAILJS
          =============================================== */
 
       try {
 
-        showStatus("Sending booking confirmation email...");
+        showStatus("Sending booking notification email...");
 
-        await sendBookingEmail(payload, bookingId);
+        await sendBookingEmail(
+          payload,
+          bookingId
+        );
 
         emailSent = true;
 
         console.info(
-          "[Contact] EmailJS notification sent successfully."
+          "[Contact] EmailJS notification sent."
         );
 
       } catch (error) {
@@ -397,38 +630,59 @@ document.addEventListener("DOMContentLoaded", () => {
         emailError = error;
 
         console.error(
-          "[Contact] EmailJS delivery failed:",
+          "[Contact] EmailJS error:",
           error
         );
 
       }
 
       /* ===============================================
-         STEP 3: FINAL SUBMISSION STATUS
+         STEP 3: FINAL RESULT
          =============================================== */
 
       if (firebaseSaved && emailSent) {
 
         showStatus(
-          `Thank you! Your booking has been submitted successfully. Booking ID: ${bookingId}`,
-          "success"
+          "Thank you! Your booking has been saved in Firebase and the email notification was sent successfully.",
+          "success",
+          {
+            firebaseSaved: true,
+            emailSent: true,
+            bookingId
+          }
         );
 
         form.reset();
+
+        updateCollegeFields();
 
       } else if (firebaseSaved && !emailSent) {
 
+        const emailFailureMessage =
+          emailError?.text ||
+          emailError?.message ||
+          "Please check your EmailJS configuration.";
+
         showStatus(
-          `Your booking was saved successfully in Firebase. Booking ID: ${bookingId}. However, the email notification failed: ${emailError?.message || "Unknown EmailJS error."}`
+          `Your booking is safely saved in Firebase, but the email notification could not be sent. ${emailFailureMessage}`,
+          "warning",
+          {
+            firebaseSaved: true,
+            emailSent: false,
+            bookingId
+          }
         );
 
-        // Preserve the saved booking confirmation.
         form.reset();
+
+        updateCollegeFields();
 
       } else if (!firebaseSaved && emailSent) {
 
         showStatus(
-          "Your inquiry email was sent, but Firebase could not save the booking. Please contact the administrator."
+          "Your inquiry email was sent, but Firebase could not save the booking. Please contact the administrator.",
+          "warning",
+          { emailSent: true }
         );
 
       } else {
@@ -461,19 +715,18 @@ document.addEventListener("DOMContentLoaded", () => {
         ) {
 
           message =
-            "Firestore rejected this booking. Check create permissions for /bookings.";
+            "Firestore rejected this booking. Check create permissions on /bookings.";
+
         }
 
         showStatus(
-          `Booking could not be confirmed: ${message}`
+          `Booking could not be saved in Firebase: ${message}`,
+          "error"
         );
+
       }
 
     } finally {
-
-      /* ===============================================
-         STEP 4: RESTORE SUBMIT BUTTON
-         =============================================== */
 
       isSubmitting = false;
 
@@ -484,6 +737,7 @@ document.addEventListener("DOMContentLoaded", () => {
         submitBtn.textContent = originalButtonText;
 
       }
+
     }
 
   });

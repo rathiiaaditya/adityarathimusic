@@ -1,27 +1,194 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Book an Artist & Contact — Aditya Rathi Music & Live Events</title>
+
   <meta name="description" content="Send a live music booking inquiry or connect via WhatsApp, phone, or email in Jaipur, Rajasthan.">
+
   <meta property="og:title" content="Book an Artist & Contact — Aditya Rathi Music & Live Events">
   <meta property="og:description" content="Send a live music booking inquiry or connect via WhatsApp, phone, or email in Jaipur, Rajasthan.">
   <meta property="og:type" content="website">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    /* Conditional college fields */
+    #college-details-group[hidden] {
+      display: none !important;
+    }
+
+    #college-details-group {
+      grid-column: 1 / -1;
+      width: 100%;
+      padding: 20px;
+      margin-top: 5px;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      background: var(--bg-soft);
+    }
+
+    #college-details-group .form-group {
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    #college-details-group .form-group:first-of-type {
+      margin-top: 10px;
+    }
+
+    #college-details-group .form-control {
+      width: 100%;
+    }
+
+
+    /* Booking submission status - highlighted feedback */
+    #form-status {
+      display: none;
+      width: 100%;
+      margin-top: 20px;
+      padding: 18px 20px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      line-height: 1.55;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+      animation: bookingStatusIn 240ms ease-out;
+    }
+
+    #form-status.is-visible {
+      display: block;
+    }
+
+    #form-status.status-success {
+      color: #14532d;
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    #form-status.status-warning {
+      color: #78350f;
+      background: #fffbeb;
+      border-color: #fbbf24;
+    }
+
+    #form-status.status-error {
+      color: #7f1d1d;
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    #form-status.status-info {
+      color: #1e3a8a;
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .booking-status-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .booking-status-icon {
+      display: inline-flex;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .booking-status-title {
+      display: block;
+      margin: 0 0 3px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .booking-status-message {
+      margin: 0;
+      font-size: 0.92rem;
+      overflow-wrap: anywhere;
+    }
+
+    .booking-status-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 0 46px;
+    }
+
+    .booking-status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid currentColor;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .booking-status-id {
+      margin: 12px 0 0 46px;
+      padding: 10px 12px;
+      border: 1px dashed currentColor;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 0.88rem;
+      overflow-wrap: anywhere;
+    }
+
+    .booking-status-id strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+
+    @keyframes bookingStatusIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      #form-status { padding: 15px; }
+      .booking-status-details,
+      .booking-status-id { margin-left: 0; }
+    }
+  </style>
 </head>
+
 <body>
 
+  <!-- HEADER -->
   <header class="site-header">
     <div class="container nav-inner">
+
       <a href="index.html" class="brand-logo" aria-label="Aditya Rathi Music Home">
-        <span>Aditya</span><span class="accent">Rathi</span><span class="brand-dot" aria-hidden="true"></span>
+        <span>Aditya</span>
+        <span class="accent">Rathi</span>
+        <span class="brand-dot" aria-hidden="true"></span>
       </a>
+
       <nav aria-label="Main navigation">
         <ul class="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
@@ -33,16 +200,34 @@
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
+
       <div class="nav-actions">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
-        <a href="contact.html" class="btn btn-primary btn-sm shimmer">Book Now</a>
-        <button class="hamburger" aria-label="Toggle mobile menu" type="button">
-          <span></span><span></span><span></span>
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle theme"
+        >🌙</button>
+
+        <a href="contact.html" class="btn btn-primary btn-sm shimmer">
+          Book Now
+        </a>
+
+        <button
+          class="hamburger"
+          aria-label="Toggle mobile menu"
+          type="button"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
+
     </div>
   </header>
 
+  <!-- MOBILE NAVIGATION -->
   <nav class="mobile-nav" aria-label="Mobile navigation">
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
@@ -55,38 +240,105 @@
   </nav>
 
   <main>
+
+    <!-- PAGE HERO -->
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow reveal">Contact &amp; Booking</span>
-        <h1 class="reveal d1">Let's Plan Your Next Musical Moment</h1>
-        <p class="reveal d2">Fill out the inquiry form below or reach out directly on WhatsApp for fast availability checks.</p>
+
+        <span class="eyebrow reveal">
+          Contact &amp; Booking
+        </span>
+
+        <h1 class="reveal d1">
+          Let's Plan Your Next Musical Moment
+        </h1>
+
+        <p class="reveal d2">
+          Fill out the inquiry form below or reach out directly on WhatsApp for fast availability checks.
+        </p>
+
       </div>
     </section>
 
+    <!-- CONTACT SECTION -->
     <section class="section">
       <div class="container grid-2" style="align-items:start;gap:48px;">
+
+        <!-- BOOKING FORM -->
         <div class="form-card reveal">
-          <h2 style="font-size:1.6rem;margin-bottom:20px;">Artist Booking / Event Inquiry</h2>
+
+          <h2 style="font-size:1.6rem;margin-bottom:20px;">
+            Artist Booking / Event Inquiry
+          </h2>
+
           <form id="booking-form" novalidate>
+
             <div class="form-grid">
+
+              <!-- FULL NAME -->
               <div class="form-group">
+
                 <label for="full-name">Full Name *</label>
-                <input class="form-control" type="text" id="full-name" placeholder="Your full name" required>
+
+                <input
+                  class="form-control"
+                  type="text"
+                  id="full-name"
+                  placeholder="Your full name"
+                  autocomplete="name"
+                  required
+                >
+
                 <span class="form-error" id="err-full-name"></span>
+
               </div>
+
+              <!-- EMAIL -->
               <div class="form-group">
+
                 <label for="email">Email Address *</label>
-                <input class="form-control" type="email" id="email" placeholder="you@example.com" required>
+
+                <input
+                  class="form-control"
+                  type="email"
+                  id="email"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                >
+
                 <span class="form-error" id="err-email"></span>
+
               </div>
+
+              <!-- PHONE -->
               <div class="form-group">
+
                 <label for="phone">Phone Number *</label>
-                <input class="form-control" type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required>
+
+                <input
+                  class="form-control"
+                  type="tel"
+                  id="phone"
+                  placeholder="+91 XXXXX XXXXX"
+                  autocomplete="tel"
+                  required
+                >
+
                 <span class="form-error" id="err-phone"></span>
+
               </div>
+
+              <!-- EVENT TYPE -->
               <div class="form-group">
+
                 <label for="event-type">Event Type *</label>
-                <select class="form-control" id="event-type" required>
+
+                <select
+                  class="form-control"
+                  id="event-type"
+                  required
+                >
                   <option value="">Select event type</option>
                   <option>Wedding / Sangeet</option>
                   <option>College Festival</option>
@@ -95,79 +347,308 @@
                   <option>Cafe / Acoustic Session</option>
                   <option>Open Mic / Curated Show</option>
                 </select>
+
                 <span class="form-error" id="err-event-type"></span>
+
               </div>
+
+              <!-- EVENT DATE -->
               <div class="form-group">
+
                 <label for="event-date">Event Date *</label>
-                <input class="form-control" type="date" id="event-date" required>
+
+                <input
+                  class="form-control"
+                  type="date"
+                  id="event-date"
+                  required
+                >
+
                 <span class="form-error" id="err-event-date"></span>
+
               </div>
+
+              <!-- EVENT LOCATION -->
               <div class="form-group">
+
                 <label for="event-location">Event Location *</label>
-                <input class="form-control" type="text" id="event-location" placeholder="City / Venue" required>
+
+                <input
+                  class="form-control"
+                  type="text"
+                  id="event-location"
+                  placeholder="City / Venue"
+                  required
+                >
+
                 <span class="form-error" id="err-event-location"></span>
+
               </div>
-              <div class="form-group">
-                <label for="audience">Expected Audience</label>
-                <input class="form-control" type="text" id="audience" placeholder="e.g. 150–300 guests">
+
+              <!-- COLLEGE DETAILS -->
+              <div
+                class="form-group full"
+                id="college-details-group"
+                hidden
+              >
+
+                <h3 style="margin-bottom:8px;">
+                  🎓 College Event Details
+                </h3>
+
+                <p style="font-size:0.9rem;margin-bottom:12px;">
+                  Please provide the college name and its complete address.
+                </p>
+
+                <!-- COLLEGE NAME -->
+                <div class="form-group">
+
+                  <label for="college-name">
+                    College Name *
+                  </label>
+
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="college-name"
+                    placeholder="Enter complete college name"
+                    autocomplete="organization"
+                  >
+
+                  <span
+                    class="form-error"
+                    id="err-college-name"
+                  ></span>
+
+                </div>
+
+                <!-- COLLEGE ADDRESS -->
+                <div class="form-group">
+
+                  <label for="college-address">
+                    Complete College Address *
+                  </label>
+
+                  <textarea
+                    class="form-control"
+                    id="college-address"
+                    rows="4"
+                    placeholder="Enter college address, street, area, city, state and PIN code"
+                  ></textarea>
+
+                  <span
+                    class="form-error"
+                    id="err-college-address"
+                  ></span>
+
+                </div>
+
               </div>
+
+              <!-- EXPECTED AUDIENCE -->
               <div class="form-group">
+
+                <label for="audience">
+                  Expected Audience
+                </label>
+
+                <input
+                  class="form-control"
+                  type="text"
+                  id="audience"
+                  placeholder="e.g. 150–300 guests"
+                >
+
+              </div>
+
+              <!-- REQUIRED SERVICE -->
+              <div class="form-group">
+
                 <label for="service">Required Service</label>
+
                 <select class="form-control" id="service">
-                  <option value="Live Singer Performance">Live Singer Performance</option>
-                  <option value="Live Band Show">Live Band Show</option>
-                  <option value="Acoustic Session">Acoustic Session</option>
-                  <option value="Full Event Production">Full Event Production</option>
+
+                  <option value="Live Singer Performance">
+                    Live Singer Performance
+                  </option>
+
+                  <option value="Live Band Show">
+                    Live Band Show
+                  </option>
+
+                  <option value="Acoustic Session">
+                    Acoustic Session
+                  </option>
+
+                  <option value="Full Event Production">
+                    Full Event Production
+                  </option>
+
                 </select>
+
               </div>
+
+              <!-- ADDITIONAL MESSAGE -->
               <div class="form-group full">
-                <label for="message">Additional Message</label>
-                <textarea class="form-control" id="message" rows="4" placeholder="Share vibe, preferred songs, timing, or sound setup details..."></textarea>
+
+                <label for="message">
+                  Additional Message
+                </label>
+
+                <textarea
+                  class="form-control"
+                  id="message"
+                  rows="4"
+                  placeholder="Share vibe, preferred songs, timing, or sound setup details..."
+                ></textarea>
+
               </div>
+
             </div>
+
+            <!-- SUBMISSION BUTTONS -->
             <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
-              <button type="submit" class="btn btn-primary shimmer">Validate &amp; Submit</button>
-              <button type="button" id="whatsapp-inquiry-btn" class="btn btn-whatsapp shimmer">Send via WhatsApp</button>
+
+              <button
+                type="submit"
+                class="btn btn-primary shimmer"
+              >
+                Validate &amp; Submit
+              </button>
+
+              <button
+                type="button"
+                id="whatsapp-inquiry-btn"
+                class="btn btn-whatsapp shimmer"
+              >
+                Send via WhatsApp
+              </button>
+
             </div>
-            <div id="form-status" class="form-status" role="status"></div>
+
+            <!-- FORM STATUS -->
+            <div
+              id="form-status"
+              class="form-status"
+              role="status"
+              aria-live="polite"
+            ></div>
+
           </form>
+
         </div>
 
-        <div class="reveal d2" style="display:flex;flex-direction:column;gap:20px;">
+        <!-- DIRECT CONTACT -->
+        <div
+          class="reveal d2"
+          style="display:flex;flex-direction:column;gap:20px;"
+        >
+
           <div class="card" style="padding:28px;">
-            <h3 style="margin-bottom:14px;">Direct Contact</h3>
-            <p style="margin-bottom:10px;"><strong>Email:</strong> <a href="mailto:adityarathi259@gmail.com" style="color:var(--accent);">adityarathi259@gmail.com</a></p>
-            <p style="margin-bottom:10px;"><strong>Phone:</strong> <a href="tel:+919724603180">+91 97246 03180</a></p>
-            <p style="margin-bottom:10px;"><strong>Location:</strong> Jaipur, Rajasthan, India</p>
-            <p><strong>Instagram:</strong> <a href="https://instagram.com/adityarathilive" target="_blank" rel="noopener" style="color:var(--accent);">@adityarathilive</a></p>
+
+            <h3 style="margin-bottom:14px;">
+              Direct Contact
+            </h3>
+
+            <p style="margin-bottom:10px;">
+              <strong>Email:</strong>
+              <a
+                href="mailto:adityarathi259@gmail.com"
+                style="color:var(--accent);"
+              >
+                adityarathi259@gmail.com
+              </a>
+            </p>
+
+            <p style="margin-bottom:10px;">
+              <strong>Phone:</strong>
+              <a href="tel:+919724603180">
+                +91 97246 03180
+              </a>
+            </p>
+
+            <p style="margin-bottom:10px;">
+              <strong>Location:</strong>
+              Jaipur, Rajasthan, India
+            </p>
+
+            <p>
+              <strong>Instagram:</strong>
+              <a
+                href="https://instagram.com/adityarathilive"
+                target="_blank"
+                rel="noopener"
+                style="color:var(--accent);"
+              >
+                @adityarathilive
+              </a>
+            </p>
+
           </div>
 
-          <div class="card" style="padding:28px;background:var(--bg-soft);">
-            <h3 style="margin-bottom:10px;">Note on Form Integration</h3>
+          <div
+            class="card"
+            style="padding:28px;background:var(--bg-soft);"
+          >
+
+            <h3 style="margin-bottom:10px;">
+              Note on Form Integration
+            </h3>
+
             <p style="font-size:0.92rem;">
-              Booking inquiries submitted using <strong>Validate &amp; Submit</strong> are saved securely in the Firebase Firestore database. You can also use <strong>Send via WhatsApp</strong> for a direct inquiry.
+              Booking inquiries submitted using
+              <strong>Validate &amp; Submit</strong>
+              are saved securely in the Firebase Firestore database.
+              Email notifications are sent through EmailJS.
+              You can also use
+              <strong>Send via WhatsApp</strong>
+              for a direct inquiry.
             </p>
+
           </div>
+
         </div>
+
       </div>
     </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
+
     <div class="container">
+
       <div class="footer-grid">
+
+        <!-- BRAND -->
         <div class="footer-col">
-          <a href="index.html" class="brand-logo" style="margin-bottom:14px;display:inline-flex;">
-            <span>Aditya</span><span class="accent">Rathi</span><span class="brand-dot"></span>
+
+          <a
+            href="index.html"
+            class="brand-logo"
+            style="margin-bottom:14px;display:inline-flex;"
+          >
+            <span>Aditya</span>
+            <span class="accent">Rathi</span>
+            <span class="brand-dot"></span>
           </a>
+
           <p style="font-size:0.93rem;max-width:300px;margin-bottom:14px;">
             Live music performances, acoustic sessions, and professionally curated events across Rajasthan and India.
           </p>
-          <p style="font-size:0.86rem;font-style:italic;color:var(--gold);">"Making Every Moment Sound Extraordinary."</p>
+
+          <p style="font-size:0.86rem;font-style:italic;color:var(--gold);">
+            "Making Every Moment Sound Extraordinary."
+          </p>
+
         </div>
 
+        <!-- QUICK LINKS -->
         <div class="footer-col">
+
           <h4>Quick Links</h4>
+
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About Us</a></li>
@@ -175,10 +656,14 @@
             <li><a href="events.html">Events &amp; Shows</a></li>
             <li><a href="gallery.html">Gallery &amp; Videos</a></li>
           </ul>
+
         </div>
 
+        <!-- SERVICES -->
         <div class="footer-col">
+
           <h4>Our Services</h4>
+
           <ul class="footer-links">
             <li><a href="services.html">Live Singer Performances</a></li>
             <li><a href="services.html">Live Band Shows</a></li>
@@ -186,29 +671,76 @@
             <li><a href="services.html">College &amp; Corporate Events</a></li>
             <li><a href="services.html">Acoustic &amp; Open Mic Nights</a></li>
           </ul>
+
         </div>
 
+        <!-- CONTACT -->
         <div class="footer-col">
+
           <h4>Contact</h4>
+
           <ul class="footer-links">
-            <li><a href="mailto:midzensolution@gmail.com">midzensolution@gmail.com</a></li>
-            <li><a href="tel:+919724603180">+91 97246 03180</a></li>
-            <li><span>Jaipur, Rajasthan, India</span></li>
-            <li><a href="https://instagram.com/_vibehousee" target="_blank" rel="noopener">Instagram: @_vibehousee</a></li>
+            <li>
+              <a href="mailto:midzensolution@gmail.com">
+                midzensolution@gmail.com
+              </a>
+            </li>
+
+            <li>
+              <a href="tel:+919724603180">
+                +91 97246 03180
+              </a>
+            </li>
+
+            <li>
+              <span>Jaipur, Rajasthan, India</span>
+            </li>
+
+            <li>
+              <a
+                href="https://instagram.com/_vibehousee"
+                target="_blank"
+                rel="noopener"
+              >
+                Instagram: @_vibehousee
+              </a>
+            </li>
           </ul>
+
         </div>
+
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; <span id="current-year">2026</span> Aditya Rathi Music &amp; Live Events. All rights reserved.</span>
-        <span>Built with pure HTML5, CSS3 &amp; Vanilla JavaScript</span>
+
+        <span>
+          &copy;
+          <span id="current-year">2026</span>
+          Aditya Rathi Music &amp; Live Events. All rights reserved.
+        </span>
+
+        <span>
+          Built with pure HTML5, CSS3 &amp; Vanilla JavaScript
+        </span>
+
       </div>
+
     </div>
+
   </footer>
 
-  <button class="back-to-top" aria-label="Back to top" type="button">&uarr;</button>
+  <!-- BACK TO TOP -->
+  <button
+    class="back-to-top"
+    aria-label="Back to top"
+    type="button"
+  >
+    &uarr;
+  </button>
 
+  <!-- SCRIPTS -->
   <script src="js/main.js"></script>
   <script type="module" src="js/contact.js"></script>
+
 </body>
 </html>
